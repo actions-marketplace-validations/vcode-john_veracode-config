@@ -1,0 +1,90 @@
+name: 'Veracode Config'
+description: 'Bootstraps Veracode Application Profiles and publishes reusable workflow configuration outputs'
+author: 'Veracode'
+inputs:
+  veracode_api_id:
+    description: 'Veracode API ID (HMAC)'
+    required: true
+  veracode_api_key:
+    description: 'Veracode API secret key (HMAC)'
+    required: true
+  veracode_api_base_url:
+    description: 'Veracode API base URL'
+    required: false
+    default: 'https://api.veracode.com'
+  application_name:
+    description: 'Application profile name. Defaults to <owner>/<repo>.'
+    required: false
+  business_criticality:
+    description: 'Business criticality for profile creation'
+    required: false
+    default: 'MEDIUM'
+  business_unit_guid:
+    description: 'Business unit GUID used when creating a profile'
+    required: false
+  policy_guid:
+    description: 'Policy GUID used when creating a profile'
+    required: false
+  team_guids:
+    description: 'Comma-separated team GUIDs used when creating a profile'
+    required: false
+  application_description:
+    description: 'Optional description for profile creation'
+    required: false
+  inventory_path:
+    description: 'Path to inventory (defaults to GITHUB_WORKSPACE)'
+    required: false
+  refresh_inventory:
+    description: 'If true, always re-run repository inventory even if metadata exists'
+    required: false
+    default: 'false'
+  update_custom_metadata:
+    description: 'If true, writes inventory and workflow config back into custom metadata fields'
+    required: false
+    default: 'true'
+  languages_metadata_field:
+    description: 'Custom metadata field name used to store language inventory'
+    required: false
+    default: 'repo_languages'
+  package_managers_metadata_field:
+    description: 'Custom metadata field name used to store package manager inventory'
+    required: false
+    default: 'repo_package_managers'
+  build_definitions_metadata_field:
+    description: 'Custom metadata field name used to store non-GitHub build definitions'
+    required: false
+    default: 'repo_build_definitions'
+  workflow_config_metadata_field:
+    description: 'Custom metadata field name used to store derived workflow config'
+    required: false
+    default: 'workflow_config'
+  custom_metadata_max_length:
+    description: 'Max length for each metadata field value'
+    required: false
+    default: '255'
+outputs:
+  application_guid:
+    description: 'Veracode application profile GUID'
+  application_name:
+    description: 'Veracode application profile name'
+  application_created:
+    description: 'true when the action created a new profile'
+  business_criticality:
+    description: 'Application business criticality'
+  policy_guid:
+    description: 'Primary policy GUID from the application profile'
+  primary_language:
+    description: 'Primary repository language by bytes'
+  languages_by_bytes:
+    description: 'JSON object of language volumes (bytes)'
+  package_managers:
+    description: 'JSON array of detected package managers'
+  non_github_build_definitions:
+    description: 'JSON array of detected non-GitHub build definitions'
+  workflow_config_json:
+    description: 'Derived or reused workflow configuration (JSON)'
+  workflow_config_source:
+    description: 'custom_metadata when reused, derived when newly generated'
+runs:
+  using: 'node20'
+  main: 'index.js'

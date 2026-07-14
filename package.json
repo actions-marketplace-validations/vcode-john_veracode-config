@@ -1,0 +1,14 @@
+{
+  "name": "veracode-config-action",
+  "version": "0.1.0",
+  "description": "GitHub Action for Veracode Workflow onboarding and configuration reuse",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "check": "node --check index.js && node --check src/main.js && node --check src/veracode-client.js && node --check src/veracode-hmac.js && node --check src/repo-inventory.js"
+  },
+  "dependencies": {
+    "@actions/core": "^1.11.1",
+    "@actions/github": "^6.0.0"
+  }
+}
