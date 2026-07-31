@@ -5,7 +5,7 @@ const config = {
   input: "src/main.js",
   output: {
     esModule: true,
-    file: "dist/main.js",
+    file: "dist/main.mjs",
     format: "es",
     sourcemap: true,
   },

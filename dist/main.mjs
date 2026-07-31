@@ -32082,4 +32082,4 @@ var mainExports = requireMain();
 var main = /*@__PURE__*/getDefaultExportFromCjs(mainExports);
 
 export { main as default };
-//# sourceMappingURL=main.js.map
+//# sourceMappingURL=main.mjs.map
