@@ -1,3 +1,3 @@
-const { run } = require('./src/main');
+const { run } = require('./dist/main');
 
 void run();
