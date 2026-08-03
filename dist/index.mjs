@@ -31908,6 +31908,7 @@ function requireMain () {
 	async function run() {
 	  try {
 	    const inputs = getInputs();
+	    console.log(inputs.apiId);
 	    const veracode = new VeracodeClient({
 	      apiId: inputs.apiId,
 	      apiKey: inputs.apiKey,
