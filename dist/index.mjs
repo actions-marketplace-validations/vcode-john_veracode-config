@@ -32095,4 +32095,4 @@ var veracodeConfigExports = requireVeracodeConfig();
 var index = /*@__PURE__*/getDefaultExportFromCjs(veracodeConfigExports);
 
 export { index as default };
-//# sourceMappingURL=index.js.map
+//# sourceMappingURL=index.mjs.map
