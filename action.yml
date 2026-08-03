@@ -87,4 +87,4 @@ outputs:
     description: 'custom_metadata when reused, derived when newly generated'
 runs:
   using: 'node24'
-  main: 'index.js'
+  main: 'dist/index.js'

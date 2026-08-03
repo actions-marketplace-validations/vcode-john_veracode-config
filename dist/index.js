@@ -64,6 +64,8 @@ function getAugmentedNamespace(n) {
 	return a;
 }
 
+var veracodeConfig = {};
+
 var core = {};
 
 var command = {};
@@ -1752,7 +1754,7 @@ function requireTimers () {
 	return timers;
 }
 
-var main$2 = {exports: {}};
+var main$1 = {exports: {}};
 
 var sbmh;
 var hasRequiredSbmh;
@@ -3290,7 +3292,7 @@ function requireUrlencoded () {
 var hasRequiredMain$1;
 
 function requireMain$1 () {
-	if (hasRequiredMain$1) return main$2.exports;
+	if (hasRequiredMain$1) return main$1.exports;
 	hasRequiredMain$1 = 1;
 
 	const WritableStream = require$$0$7.Writable;
@@ -3371,12 +3373,12 @@ function requireMain$1 () {
 	  this._parser.write(chunk, cb);
 	};
 
-	main$2.exports = Busboy;
-	main$2.exports.default = Busboy;
-	main$2.exports.Busboy = Busboy;
+	main$1.exports = Busboy;
+	main$1.exports.default = Busboy;
+	main$1.exports.Busboy = Busboy;
 
-	main$2.exports.Dicer = Dicer;
-	return main$2.exports;
+	main$1.exports.Dicer = Dicer;
+	return main$1.exports;
 }
 
 var constants$3;
@@ -31653,11 +31655,11 @@ function requireRepoInventory () {
 	return repoInventory;
 }
 
-var main$1;
+var main;
 var hasRequiredMain;
 
 function requireMain () {
-	if (hasRequiredMain) return main$1;
+	if (hasRequiredMain) return main;
 	hasRequiredMain = 1;
 	const core = requireCore();
 	const github = requireGithub();
@@ -32072,14 +32074,25 @@ function requireMain () {
 	  }
 	}
 
-	main$1 = {
+	main = {
 	  run,
 	};
-	return main$1;
+	return main;
 }
 
-var mainExports = requireMain();
-var main = /*@__PURE__*/getDefaultExportFromCjs(mainExports);
+var hasRequiredVeracodeConfig;
 
-export { main as default };
-//# sourceMappingURL=main.mjs.map
+function requireVeracodeConfig () {
+	if (hasRequiredVeracodeConfig) return veracodeConfig;
+	hasRequiredVeracodeConfig = 1;
+	const { run } = requireMain();
+
+	void run();
+	return veracodeConfig;
+}
+
+var veracodeConfigExports = requireVeracodeConfig();
+var index = /*@__PURE__*/getDefaultExportFromCjs(veracodeConfigExports);
+
+export { index as default };
+//# sourceMappingURL=index.js.map
